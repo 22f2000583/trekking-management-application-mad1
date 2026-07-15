@@ -1,0 +1,50 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white text-center">
+                <h4 class="mb-0">Login to your Account</h4>
+            </div>
+            <div class="card-body">
+                {% if request.args.get('msg') == 'signup_success' %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>Sign up Successfully!</strong> Login Now.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endif %}
+                <!-- login ka data yaha aayega -->
+                <form action="/signin" method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Sign In</button>
+
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light">
+                Don't have an account? <a href="/signup" class="text-decoration-none">Register here</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // agar url me msg hai toh alert dikhayenge
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('msg') === 'staff_pending') {
+        alert("Your account needs admin approval. Wait till you get approved.");
+        // alert dikhne ke baad url delete kar denge
+        window.history.replaceState(null, '', window.location.pathname);
+    }
+</script>
+{% endblock %}

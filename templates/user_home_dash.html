@@ -1,0 +1,144 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="mt-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>Welcome, {{ me.u_name }}</h2>
+        <a href="/user/edit_profile" class="btn btn-outline-primary btn-sm">Edit Profile</a>
+    </div>
+    <p class="text-muted">Ye aapka personal booking dashboard hai.</p>
+    <hr>
+
+    <!-- Popular Treks Section -->
+    <div class="mb-4">
+        <h4 class="mb-3 text-primary">Popular Treks</h4>
+        <div class="row">
+            {% for trek in popular_treks %}
+            <div class="col-md-4 mb-3">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ url_for('static', filename='images/' + trek.image_file) }}" class="card-img-top"
+                        alt="{{ trek.trek_name }}" style="height: 150px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ trek.trek_name }}</h5>
+                        <p class="card-text text-muted small mb-2"><i class="bi bi-geo-alt-fill"></i> {{ trek.location
+                            }}</p>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="badge bg-success">Easy/Mod/Hard: {{ trek.difficulty }}</span>
+                            <span class="badge bg-primary">{{ trek.duration }} Days</span>
+                        </div>
+                        <a href="/trekker/view_trek/{{ trek.trek_id }}"
+                            class="btn btn-outline-primary btn-sm w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% if not popular_treks %}
+            <div class="col-12">
+                <p class="text-muted">Currently no popular treks available.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <hr>
+
+    <div class="row">
+        <!-- My Bookings Panel taaki user ko apne upcoming bookings ya booked history dekh sake. -->
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5>My Trek Bookings</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        {% for b in bookings %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ b.booked_trek_detail.trek_name }}</strong><br>
+                                <small class="text-muted">Booking ID: #{{ b.booking_id }} | Date: {{
+                                    b.booking_date.strftime('%d %b %Y') }}</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">{{ b.status }}</span>
+                        </li>
+                        {% endfor %}
+
+                        {% if not bookings %}
+                        <li class="list-group-item text-muted text-center">Aapne abhi tak koi booking nahi ki hai.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Open Treks quick view for booking and getting more bookings( to atract ) -->
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5>Treks Open For Booking</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Search Filter Form -->
+                    <form method="GET" action="/dashboard" class="mb-3">
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <input type="text" name="search_name" class="form-control form-control-sm"
+                                    placeholder="Trek Name..." value="{{ search_name }}">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" name="search_loc" class="form-control form-control-sm"
+                                    placeholder="Location..." value="{{ search_loc }}">
+                            </div>
+                            <div class="col-md-3">
+                                <select name="search_diff" class="form-select form-select-sm">
+                                    <option value="">Select Difficulty</option>
+                                    <option value="Easy" {% if search_diff=='Easy' %}selected{% endif %}>Easy</option>
+                                    <option value="Moderate" {% if search_diff=='Moderate' %}selected{% endif %}>
+                                        Moderate</option>
+                                    <option value="Hard" {% if search_diff=='Hard' %}selected{% endif %}>Hard</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-sm btn-primary w-100">Search</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Trek Name</th>
+                                <th>Location</th>
+                                <th>Difficulty</th>
+                                <th>Status</th>
+                                <th>Slots Left</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for t in treks %}
+                            <tr>
+                                <td>{{ t.trek_name }}</td>
+                                <td>{{ t.location }}</td>
+                                <td>{{ t.difficulty }}</td>
+                                <td><span class="badge bg-success">{{ t.status }}</span></td>
+                                <td>{{ t.available_slots }}</td>
+                                <td>
+                                    <!-- Details dekhne ke liye naya route -->
+                                    <a href="/trekker/view_trek/{{ t.trek_id }}" class="btn btn-sm btn-primary">View
+                                        Details</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    {% if not treks %}
+                    <div class="text-center text-muted mt-2">
+                        <small>Koi trek match nahi hua.</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
