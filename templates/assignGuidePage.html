@@ -1,0 +1,40 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">Assign Guide to Trek</h4>
+            </div>
+            <div class="card-body">
+
+                <div class="alert alert-secondary">
+                    <strong>Trek Name:</strong> {{ trek.trek_name }} <br>
+                    <strong>Location:</strong> {{ trek.location }}
+                </div>
+
+                <form action="/admin/assign_guide/{{ trek.trek_id }}" method="POST">
+
+                    <div class="mb-4">
+                        <label class="form-label">Select Staff / Guide</label>
+                        <select name="assigned_guide" class="form-select" required>
+                            <option value="">-- Choose Guide --</option>
+                            {% for staff in staff_list %}
+                            <option value="{{ staff.user_id }}">
+                                {{ staff.u_name }} ({{ staff.email }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-info w-100 text-white">Assign Now</button>
+
+                </form>
+
+            </div>
+        </div>
+        <a href="/dashboard" class="btn btn-sm btn-outline-secondary mt-3">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

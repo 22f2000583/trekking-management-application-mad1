@@ -1,0 +1,80 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">Add a New Trek</h4>
+            </div>
+            <div class="card-body">
+                <form action="/admin/add_trek" method="POST" enctype="multipart/form-data">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Trek Name</label>
+                            <input type="text" name="t_name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Location</label>
+                            <input type="text" name="t_loc" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Difficulty</label>
+                            <select name="t_diff" class="form-select" required>
+                                <option value="Easy">Easy</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Duration (Days)</label>
+                            <input type="number" name="t_days" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Total Slots</label>
+                            <input type="number" name="t_slots" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" name="s_date" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">End Date</label>
+                            <input type="date" name="e_date" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Trek Image</label>
+                        <input type="file" name="t_img" class="form-control" accept="image/*">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description / Guidelines</label>
+                        <textarea name="t_desc" class="form-control" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="is_popular" value="yes"
+                            id="isPopularCheck">
+                        <label class="form-check-label text-primary fw-bold" for="isPopularCheck">
+                            <i class="bi bi-star-fill"></i> Mark as Popular Trek (Max 3 allowed in total)
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Save Trek</button>
+
+                </form>
+            </div>
+        </div>
+        <a href="/dashboard" class="btn btn-sm btn-outline-secondary mt-3">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
