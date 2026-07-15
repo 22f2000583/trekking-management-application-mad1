@@ -1,0 +1,106 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="mt-4">
+    <h2>Staff Dashboard - {{ me.u_name }}</h2>
+    <hr>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-info text-white">
+            <h4>My Assigned Treks</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Trek Name</th>
+                        <th>Date</th>
+                        <th>Bookings</th>
+                        <th>Available Slots</th>
+                        <th>Status</th>
+                        <th>Update Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in my_treks %}
+                    <tr>
+                        <!-- Direct row ke andar form rahega update ke liye -->
+                        <form action="/staff/update_trek/{{ t.trek_id }}" method="POST">
+                            <td>{{ t.trek_name }}</td>
+                            <td>{{ t.start_date }} to {{ t.end_date }}</td>
+                            <td>
+                                <span class="badge bg-secondary">{{ t.trek_bookings|length }}</span>
+                            </td>
+                            <td>
+                                <input type="number" name="slots" value="{{ t.available_slots }}"
+                                    class="form-control form-control-sm" style="width: 80px;" required>
+                            </td>
+                            <td>
+                                <select name="status" class="form-select form-select-sm">
+                                    <option value="Open" {% if t.status=='Open' %}selected{% endif %}>Open</option>
+                                    <option value="Closed" {% if t.status=='Closed' %}selected{% endif %}>Closed
+                                    </option>
+                                    <option value="Completed" {% if t.status=='Completed' %}selected{% endif %}>
+                                        Completed</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="submit" class="btn btn-sm btn-primary">Save Changes</button>
+                            </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not my_treks %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aapko abhi tak koi trek assign nahi hua hai.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mt-4 mb-4">
+        <div class="card-header bg-success text-white">
+            <h4>Registered Trekkers</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Trek Name</th>
+                        <th>Trekker Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Booking Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                    <tr>
+                        <td>{{ b.booked_trek_detail.trek_name }}</td>
+                        <td>{{ b.users.u_name }}</td>
+                        <td>{{ b.users.email }}</td>
+                        <td>{{ b.users.phone }}</td>
+                        <td>
+                            {% if b.status == 'Booked' %}
+                            <span class="badge bg-primary">Booked</span>
+                            {% else %}
+                            <span class="badge bg-secondary">{{ b.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                    {% if not bookings %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Aapke treks par abhi tak koi booking nahi aayi hai.</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

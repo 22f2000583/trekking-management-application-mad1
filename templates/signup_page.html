@@ -1,0 +1,61 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <!-- design ke liye card -->
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Create a New Account</h4>
+            </div>
+            <div class="card-body">
+
+                <form action="/signup" method="POST"> <!-- yahan se data /signup par jayega -->
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="username" class="form-control"
+                            required><!-- python me name se value nikalenge -->
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="number" name="phone" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Emergency Contact Number (Optional)</label>
+                        <input type="number" name="emergency_contact" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+
+                    <!-- kon sa user hai uske liye dropdown -->
+                    <div class="mb-3">
+                        <label class="form-label">Register As</label>
+                        <select name="role" class="form-select" required>
+                            <option value="trekker">Normal User (Trekker)</option>
+                            <option value="staff">Trek Guide (Staff)</option>
+                        </select>
+                        <small class="text-muted">Staff accounts need admin approval.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light">
+                Already have an account? <a href="/signin" class="text-decoration-none">Login here</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

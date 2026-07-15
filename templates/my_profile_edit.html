@@ -1,0 +1,40 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white text-center">
+                <h4 class="mb-0">Edit Profile</h4>
+            </div>
+            <div class="card-body">
+                <form action="/user/edit_profile" method="POST">
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="u_name" class="form-control" value="{{ me.u_name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" name="phone" class="form-control" value="{{ me.phone }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Emergency Contact (Optional)</label>
+                        <input type="text" name="emergency_contact" class="form-control" value="{{ me.emergency_contact or '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Update Password (Leave blank to keep current)</label>
+                        <input type="password" name="password" class="form-control" placeholder="New password...">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+                </form>
+            </div>
+        </div>
+        <a href="/dashboard" class="btn btn-sm btn-outline-secondary mt-3">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}
