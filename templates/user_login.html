@@ -24,7 +24,12 @@
 
                     <div class="mb-3">
                         <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required>
+                        <input type="password" name="password" id="loginPassword" class="form-control" required>
+                        <div class="form-check mt-2">
+                            <!-- Show Password ka checkbox -->
+                            <input class="form-check-input" type="checkbox" onclick="document.getElementById('loginPassword').type = this.checked ? 'text' : 'password'">
+                            <label class="form-check-label text-muted" style="font-size: 0.9em;">Show Password</label>
+                        </div>
                     </div>
 
                     <button type="submit" class="btn btn-success w-100">Sign In</button>
@@ -39,11 +44,17 @@
 </div>
 
 <script>
-    // agar url me msg hai toh alert dikhayenge
+    // agar url me msg ya error hai toh alert dikhayenge
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('msg') === 'staff_pending') {
         alert("Your account needs admin approval. Wait till you get approved.");
         // alert dikhne ke baad url delete kar denge
+        window.history.replaceState(null, '', window.location.pathname);
+    }
+    
+    // agar credentials galat ho
+    if (urlParams.get('error') === 'wrong_credentials') {
+        alert("Wrong Credentials. Check Email and Password");
         window.history.replaceState(null, '', window.location.pathname);
     }
 </script>

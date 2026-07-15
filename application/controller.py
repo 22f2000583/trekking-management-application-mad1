@@ -75,7 +75,7 @@ def signin():
             
             return redirect("/dashboard")
         else:
-            return "Email ya password galat hai!"
+            return redirect("/signin?error=wrong_credentials")
             
     return render_template("user_login.html")
 
@@ -149,7 +149,7 @@ def dashboard():
         active_users_c = User.query.filter_by(role='trekker', status='Active').count()
         chart_users = json.dumps({'labels': ['Active Trekkers', 'Blocked Trekkers'], 'data': [active_users_c, blacklisted_users_count]})
         
-        return render_template("adminDashboard.html", 
+        return render_template("AdminDashboard.html", 
                                me=me, 
                                total_treks=total_treks,
                                total_users_count=total_users_count,
@@ -386,7 +386,7 @@ def assign_guide(trk_id):
         
     # sirf unhi staff ki list dikhega jo active hain
     free_staff = User.query.filter_by(role='staff', status='Active').all()
-    return render_template("assignGuidePage.html", trek=trek_data, staff_list=free_staff)
+    return render_template("AssignGuidePage.html", trek=trek_data, staff_list=free_staff)
 
 # staff ke routes
 @app.route("/staff/update_trek/<int:trk_id>", methods=['POST'])

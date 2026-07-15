@@ -17,10 +17,10 @@ with app.app_context():
     #yahi default admin hoga agar koi create na kiya jaye
     admin = User.query.filter_by(role='admin').first()
     if not admin:
-        new_admin = User(u_name="Main Admin", email="divyanshu@gmail.com", phone="1234567890", password="admin", role="admin", status="Active")
+        new_admin = User(u_name="Main Admin", email="admin@mail.com", phone="1234567890", password="admin", role="admin", status="Active")
         db.session.add(new_admin)
         db.session.commit()
-        print("Default Admin Created: divyanshu@mail.com / admin")
+        print("Default Admin Created: admin@mail.com / admin")
     
     #import routes here inside app_context because controller uses current_app
     from application.controller import *
