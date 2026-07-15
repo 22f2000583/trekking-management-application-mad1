@@ -1,0 +1,88 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Edit Trek: {{ trek.trek_name }}</h4>
+            </div>
+            <div class="card-body">
+                <form action="/admin/edit_trek/{{ trek.trek_id }}" method="POST" enctype="multipart/form-data">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Trek Name</label>
+                            <input type="text" name="t_name" class="form-control" value="{{ trek.trek_name }}" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Location</label>
+                            <input type="text" name="t_loc" class="form-control" value="{{ trek.location }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Difficulty</label>
+                            <select name="t_diff" class="form-select" required>
+                                <option value="Easy" {% if trek.difficulty == 'Easy' %}selected{% endif %}>Easy</option>
+                                <option value="Moderate" {% if trek.difficulty == 'Moderate' %}selected{% endif %}>Moderate</option>
+                                <option value="Hard" {% if trek.difficulty == 'Hard' %}selected{% endif %}>Hard</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Duration (Days)</label>
+                            <input type="number" name="t_days" class="form-control" value="{{ trek.duration }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Total Slots</label>
+                            <input type="number" name="t_slots" class="form-control" value="{{ trek.available_slots }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Start Date</label>
+                            <input type="date" name="s_date" class="form-control" value="{{ trek.start_date.strftime('%Y-%m-%d') }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">End Date</label>
+                            <input type="date" name="e_date" class="form-control" value="{{ trek.end_date.strftime('%Y-%m-%d') }}" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select name="t_status" class="form-select" required>
+                                <option value="Open" {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+                                <option value="Closed" {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+                                <option value="Completed" {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Update Trek Image (Optional)</label>
+                        <input type="file" name="t_img" class="form-control" accept="image/*">
+                        <small class="text-muted">Current image: {{ trek.image_file }}. Leave empty to keep it.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Description / Guidelines</label>
+                        <textarea name="t_desc" class="form-control" rows="4" required>{{ trek.trek_description }}</textarea>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" name="is_popular" value="yes" id="isPopularCheck" {% if trek.is_popular %}checked{% endif %}>
+                        <label class="form-check-label text-primary fw-bold" for="isPopularCheck">
+                            <i class="bi bi-star-fill"></i> Mark as Popular Trek (Max 3 allowed in total)
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Update Trek</button>
+
+                </form>
+            </div>
+        </div>
+        <a href="/dashboard" class="btn btn-sm btn-outline-secondary mt-3">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

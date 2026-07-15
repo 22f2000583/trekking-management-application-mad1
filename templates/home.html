@@ -1,0 +1,111 @@
+{% extends "navbar.html" %}
+
+{% block content %}
+<!-- text center me lane ke liye -->
+<div class="text-center mt-4">
+    {% if session.get('role') == 'admin' %}
+    <h2 class="text-primary">Welcome to Trek Adventures Admin!</h2>
+    {% else %}
+    <h2 class="text-primary">Welcome to Trek Adventures!</h2>
+    {% endif %}
+    <p class="lead">Apna manpasand trek dhundhein aur book karein.</p>
+</div>
+
+<div class="card mt-4 shadow-sm">
+    <div class="card-body">
+        <h4 class="card-title mb-3 text-success">Currently Open Treks</h4>
+
+        <!-- bootstarp ka predefined table -->
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Trek Name</th>
+                    <th>Location</th>
+                    <th>Difficulty</th>
+                    <th>Duration</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- loop hai data nikalne ke liye -->
+                {% for t in treks %}
+                <tr>
+                    <td>{{ t.trek_name }}</td>
+                    <td>{{ t.location }}</td>
+                    <td>
+                        <!-- color check -->
+                        {% if t.difficulty == 'Easy' %}
+                        <span class="badge bg-success">Easy</span>
+                        {% elif t.difficulty == 'Moderate' %}
+                        <span class="badge bg-warning text-dark">Moderate</span>
+                        {% else %}
+                        <span class="badge bg-danger">Hard</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ t.duration }} Days</td>
+                    <td>
+                        <!-- click karne pe naya page khulega -->
+                        {% if session.get('role') == 'trekker' %}
+                        <a href="/trekker/view_trek/{{ t.trek_id }}" class="btn btn-sm btn-primary">View Details</a>
+                        {% elif session.get('role') == 'admin' %}
+                        <a href="/admin/edit_trek/{{ t.trek_id }}" class="btn btn-sm btn-warning">Edit Trek</a>
+                        {% else %}
+                        <a href="/signin" class="btn btn-sm btn-outline-primary">Login to Book</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+                <!-- agar koi data na ho -->
+                {% if not treks %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">Abhi koi trek available nahi hai.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <h4 class="mb-3 text-info">Most Popular Treks</h4>
+    </div>
+    {% for p in popular_treks %}
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm h-100 border-success">
+            <!-- photo dikhane ke liye -->
+            <img src="{{ url_for('static', filename='images/' + p.image_file) }}" class="card-img-top"
+                alt="{{ p.trek_name }}" style="height: 350px; object-fit: cover;">
+
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ p.trek_name }}</h5>
+                <p class="card-text text-muted">{{ p.location }}</p>
+                <p><strong>{{ p.duration }} Days</strong> |
+                    {% if p.difficulty == 'Easy' %}
+                    <span class="badge bg-success">Easy</span>
+                    {% elif p.difficulty == 'Moderate' %}
+                    <span class="badge bg-warning text-dark">Moderate</span>
+                    {% else %}
+                    <span class="badge bg-danger">Hard</span>
+                    {% endif %}
+                </p>
+                {% if session.get('role') == 'trekker' %}
+                <a href="/trekker/view_trek/{{ p.trek_id }}" class="btn btn-sm btn-success">View Details</a>
+                {% elif session.get('role') == 'admin' %}
+                <a href="/admin/edit_trek/{{ p.trek_id }}" class="btn btn-sm btn-warning">Edit Trek</a>
+                {% else %}
+                <a href="/signin" class="btn btn-sm btn-success">Login to Book</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% if not popular_treks %}
+    <div class="col-12">
+        <p class="text-muted">No popular treks to show.</p>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

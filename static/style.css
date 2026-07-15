@@ -1,0 +1,16 @@
+body {
+    background-color: rgb(184, 194, 177) !important;
+}
+
+#form-body {
+    min-width: 420px;
+    width: fit-content;
+    border: 2px solid grey;
+    padding: 3%;
+    margin-top: 10%;
+    background-color: rgb(190, 183, 175);
+    border-radius: 5%;
+    min-height: 350px;
+    height: fit-content;
+    margin: auto;
+}
